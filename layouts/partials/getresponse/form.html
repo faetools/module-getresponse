@@ -1,94 +1,96 @@
 {{- if .ID -}}
 
-<getresponse-form form-id="{{ .ID }}" e="0"></getresponse-form>
+	<getresponse-form form-id="{{ .ID }}" e="0"></getresponse-form>
 
 {{- else -}}
 
-{{- /* Documentation: https://www.getresponse.com/help/do-you-offer-a-plain-html-form-code.html */ -}}
+	{{- /* Documentation: https://www.getresponse.com/help/do-you-offer-a-plain-html-form-code.html */ -}}
 
-{{- if not .ListToken -}}
-	{{- errorf "partials/getresponse/form: ListToken is required" -}}
-{{- end -}}
-{{- if not .Page -}}
-	{{- errorf "partials/getresponse/form: Page is required" -}}
-{{- end -}}
+	{{- if not .ListToken -}}
+		{{- errorf "partials/getresponse/form: ListToken is required" -}}
+	{{- end -}}
+	{{- if not .Page -}}
+		{{- errorf "partials/getresponse/form: Page is required" -}}
+	{{- end -}}
 
-{{- $thankyouUrl := .ThankYouURL | default "please-confirm-your-email" -}}
+	{{- $thankyouUrl := .ThankYouURL | default "please-confirm-your-email" -}}
 
-{{- with site.GetPage $thankyouUrl -}}
-	{{ $thankyouUrl = .Permalink }}
-{{- else -}}
-	{{/*  {{- errorf "partials/getresponse/form: thank you page %q does not exist for %q" $thankyouUrl site.Language -}}  */}}
-{{- end -}}
+	{{- with site.GetPage $thankyouUrl -}}
+		{{ $thankyouUrl = .Permalink }}
+	{{- else -}}
+		{{/*  {{- errorf "partials/getresponse/form: thank you page %q does not exist for %q" $thankyouUrl site.Language -}}  */}}
+	{{- end -}}
 
-{{- $startDay := .StartDay | default "0" -}}
-{{- $location := .Location | default .Page.Slug -}}
-{{- $email := .Email | default (dict
-	"placeholder" (.EmailPlaceholder | default (T "Email"))
-	"title" (T "What is your email address?")
-	"value" ""
-	"required" true) -}}
+	{{- $startDay := .StartDay | default "0" -}}
+	{{- $location := .Location | default .Page.Slug -}}
+	{{- $email := .Email | default (dict
+		"placeholder" (.EmailPlaceholder | default (T "Email"))
+		"title" (T "What is your email address?")
+		"value" ""
+		"required" true
+	)
+	-}}
 
-{{ if not .SubmitText }}
-	{{- errorf "no submit text on page %s" .Page -}}
-{{- end -}}
+	{{ if not .SubmitText }}
+		{{- errorf "no submit text on page %s" .Page -}}
+	{{- end -}}
 
-{{ $submitText := .SubmitText | default (T "Submit") }}
+	{{ $submitText := .SubmitText | default (T "Submit") }}
 
-<form action="https://app.getresponse.com/add_subscriber.html" accept-charset="utf-8" method="post" class="{{ $location }}">
-	<input type="hidden" name="campaign_token" value="{{ .ListToken }}" />
-	{{ with $thankyouUrl }}
-	<input type="hidden" name="thankyou_url" value="{{ . }}" />
-	{{ end }}
-	<input type="hidden" name="start_day" value="{{ $startDay }}" />
-	<input type="hidden" name="custom_form_location" type="text" value="{{ $location }}" />
-	<input type="hidden" name="custom_form_lang" type="text" value="{{ .Page.Lang }}" />
-	<input type="hidden" name="custom_form_url" type="url" value="{{ .Page.Permalink }}" />
+	<form action="https://app.getresponse.com/add_subscriber.html" accept-charset="utf-8" method="post" class="{{ $location }}">
+		<input type="hidden" name="campaign_token" value="{{ .ListToken }}" />
+		{{ with $thankyouUrl }}
+			<input type="hidden" name="thankyou_url" value="{{ . }}" />
+		{{ end }}
+		<input type="hidden" name="start_day" value="{{ $startDay }}" />
+		<input type="hidden" name="custom_form_location" type="text" value="{{ $location }}" />
+		<input type="hidden" name="custom_form_lang" type="text" value="{{ .Page.Lang }}" />
+		<input type="hidden" name="custom_form_url" type="url" value="{{ .Page.Permalink }}" />
 
-	{{- with .Inner -}}
-		{{- $inner := $.Page.RenderString . -}}
+		{{- with .Inner -}}
+			{{- $inner := $.Page.RenderString . -}}
 
-		{{- $inner -}}
+			{{- $inner -}}
 
-		{{- /*
+			{{- /*
 			Before https://github.com/gohugoio/hugo/issues/11698 is fixed,
 			we need to manually close the <p> tag if it's not closed.
 		*/ -}}
-		{{- $numOpen   := $inner | findRE `<p>`  | len -}}
-		{{- $numClosed := $inner | findRE `</p>` | len -}}
-		{{ if gt $numOpen $numClosed }}</p>{{ end -}}
-	{{- end -}}
-
-	{{- with .FirstName -}}
-		<input class="text" type="text" name="name" autocomplete="given-name"
-			{{- with .placeholder }} aria-label="{{ . }}" placeholder="{{ . }}"
-			{{- end -}}
-			{{- with .title }} title="{{ . }}"
-			{{- end -}}
-			{{- with .value }} value="{{ . }}"
-			{{- end -}}
-			{{- with .required }} required
-			{{- end -}}	/>
-	{{- end -}}
-
-	{{- with $email -}}
-	<input class="email" type="email" name="email" autocomplete="email"
-		data-ats-form-field="email" data-ats-form-field-type="input"
-		{{- with .placeholder }} aria-label="{{ . }}" placeholder="{{ . }}"
+			{{- $numOpen := $inner | findRE `<p>` | len -}}
+			{{- $numClosed := $inner | findRE `</p>` | len -}}
+			{{ if gt $numOpen $numClosed }}</p>{{ end -}}
 		{{- end -}}
-		{{- with .title }} title="{{ . }}"
-		{{- end -}}
-		{{- with .value }} value="{{ . }}"
-		{{- end -}}
-		{{- with .required }} required
-		{{- end -}} />
-	{{- end -}}
 
-	<input type="submit" class="submit button" value="{{ $submitText }}">
+		{{- with .FirstName -}}
+			<input class="text" type="text" name="name" autocomplete="given-name"
+				{{- with .placeholder }} aria-label="{{ . }}" placeholder="{{ . }}"
+				{{- end -}}
+				{{- with .title }} title="{{ . }}"
+				{{- end -}}
+				{{- with .value }} value="{{ . }}"
+				{{- end -}}
+				{{- with .required }} required
+				{{- end -}}/>
+		{{- end -}}
 
-	{{- with .Tail -}}
-		{{ safeHTML . -}}
-	{{- end -}}
-</form>
+		{{- with $email -}}
+			<input class="email" type="email" name="email" autocomplete="email"
+				data-ats-form-field="email" data-ats-form-field-type="input"
+				{{- with .placeholder }} aria-label="{{ . }}" placeholder="{{ . }}"
+				{{- end -}}
+				{{- with .title }} title="{{ . }}"
+				{{- end -}}
+				{{- with .value }} value="{{ . }}"
+				{{- end -}}
+				{{- with .required }} required
+				{{- end -}}/>
+		{{- end -}}
+
+		<input type="submit" class="submit button" value="{{ $submitText }}">
+
+		{{- with .Tail -}}
+			{{ safeHTML . -}}
+		{{- end -}}
+	</form>
 
 {{- end -}}

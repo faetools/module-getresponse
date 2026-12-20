@@ -5,13 +5,15 @@
 {{- if eq (.Get "firstName") "true" -}}
 	{{- $firstName = dict
 		"placeholder" (T "First Name")
-		"title" (T "How should we address you?") -}}
+		"title" (T "How should we address you?")
+	-}}
 {{- end -}}
 
 {{- with .Get "firstNamePlaceholder" -}}
 	{{- $firstName = dict
-	"placeholder" .
-	"title" (T "How should we address you?") -}}
+		"placeholder" .
+		"title" (T "How should we address you?")
+	-}}
 {{- end -}}
 
 {{- partial "getresponse/form" (dict
@@ -24,4 +26,5 @@
 	"ThankYouURL" (.Get "thankYouURL" | default (.Get "thankyou-url") | default (.Get "thankyou"))
 	"FirstName" $firstName
 	"EmailPlaceholder" ((.Get "emailPlaceholder") | default (.Get "email-placeholder"))
-) -}}
+)
+-}}
