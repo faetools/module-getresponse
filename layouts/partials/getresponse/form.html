@@ -2,9 +2,9 @@
 getresponse/form renders a GetResponse form: the one with ID, where given,
 else a plain HTML form that subscribes to the list of ListToken, with Inner,
 rendered as markdown on Page, an input for a first name where FirstName is
-given, one for the email address, and a submit button with SubmitText,
-followed by Tail, as HTML. Without ID, it fails without ListToken, Page or
-SubmitText.
+given, one for the email address, and a submit button with SubmitText, else
+Submit translated, followed by Tail, as HTML. Without ID, it fails without
+ListToken or Page.
 
 The plain form's class and location are Location, the page's slug by
 default. It sends the subscriber to ThankYouURL, the permalink of the page of
@@ -60,10 +60,6 @@ Tail             string          optional
 	)
 	-}}
 
-	{{ if not .SubmitText }}
-		{{- errorf "no submit text on page %s" .Page -}}
-	{{- end -}}
-
 	{{ $submitText := .SubmitText | default (T "Submit") }}
 
 	<form action="https://app.getresponse.com/add_subscriber.html" accept-charset="utf-8" method="post" class="{{ $location }}">
@@ -72,9 +68,9 @@ Tail             string          optional
 			<input type="hidden" name="thankyou_url" value="{{ . }}" />
 		{{ end }}
 		<input type="hidden" name="start_day" value="{{ $startDay }}" />
-		<input type="hidden" name="custom_form_location" type="text" value="{{ $location }}" />
-		<input type="hidden" name="custom_form_lang" type="text" value="{{ .Page.Lang }}" />
-		<input type="hidden" name="custom_form_url" type="url" value="{{ .Page.Permalink }}" />
+		<input type="hidden" name="custom_form_location" value="{{ $location }}" />
+		<input type="hidden" name="custom_form_lang" value="{{ .Page.Lang }}" />
+		<input type="hidden" name="custom_form_url" value="{{ .Page.Permalink }}" />
 
 		{{- with .Inner -}}
 			{{- $inner := $.Page.RenderString . -}}
