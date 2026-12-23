@@ -54,24 +54,17 @@ name where firstName is true or firstNamePlaceholder gives its placeholder,
 one for the email address with emailPlaceholder as its placeholder, and a
 submit button with submit as its text. The plain form's class and location
 are location, the page's slug by default, and it sends the subscriber to
-thankYouURL. formID, submit-text, thankyou-url, thankyou and
-email-placeholder are other names for id, submit, thankYouURL and
-emailPlaceholder.
+thankYouURL.
 
 | Parameter | Type |
 | --- | --- |
 | `id` | `string`, optional |
-| `formID` | `string`, optional |
 | `location` | `string`, optional |
 | `submit` | `string`, optional |
-| `submit-text` | `string`, optional |
 | `thankYouURL` | `string`, optional |
-| `thankyou-url` | `string`, optional |
-| `thankyou` | `string`, optional |
 | `firstName` | `bool`, optional |
 | `firstNamePlaceholder` | `string`, optional |
 | `emailPlaceholder` | `string`, optional |
-| `email-placeholder` | `string`, optional |
 
 Takes `template.HTML` between its tags, or nothing.
 

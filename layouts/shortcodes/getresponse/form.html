@@ -6,22 +6,15 @@ name where firstName is true or firstNamePlaceholder gives its placeholder,
 one for the email address with emailPlaceholder as its placeholder, and a
 submit button with submit as its text. The plain form's class and location
 are location, the page's slug by default, and it sends the subscriber to
-thankYouURL. formID, submit-text, thankyou-url, thankyou and
-email-placeholder are other names for id, submit, thankYouURL and
-emailPlaceholder.
+thankYouURL.
 
 id                    string         optional
-formID                string         optional
 location              string         optional
 submit                string         optional
-submit-text           string         optional
 thankYouURL           string         optional
-thankyou-url          string         optional
-thankyou              string         optional
 firstName             bool           optional
 firstNamePlaceholder  string         optional
 emailPlaceholder      string         optional
-email-placeholder     string         optional
 inner                 template.HTML  optional
 */ -}}
 
@@ -43,13 +36,13 @@ inner                 template.HTML  optional
 
 {{- partial "getresponse/form" (dict
 	"Page" .Page
-	"ID" (.Get "id" | default (.Get "formID"))
+	"ID" (.Get "id")
 	"Location" (.Get "location")
 	"ListToken" site.Params.getresponse.listtoken
 	"Inner" .Inner
-	"SubmitText" (.Get "submit" | default (.Get "submit-text"))
-	"ThankYouURL" (.Get "thankYouURL" | default (.Get "thankyou-url") | default (.Get "thankyou"))
+	"SubmitText" (.Get "submit")
+	"ThankYouURL" (.Get "thankYouURL")
 	"FirstName" $firstName
-	"EmailPlaceholder" ((.Get "emailPlaceholder") | default (.Get "email-placeholder"))
+	"EmailPlaceholder" (.Get "emailPlaceholder")
 )
 -}}
