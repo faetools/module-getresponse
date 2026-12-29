@@ -3,6 +3,38 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">Newsletter forms of GetResponse on a Hugo page</h3>
+
+A Hugo module that puts a form on a page with which visitors subscribe to a mailing list of [GetResponse](https://www.getresponse.com). It is plain HTML, without a script of GetResponse, in the language of the page: English, German, Italian or Chinese. There is a shortcode for pages and a partial for templates, both named `getresponse/form`.
+
+## Usage
+
+Import the module in the site's configuration, and name the list to subscribe to, by its token in GetResponse:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-getresponse
+params:
+  getresponse:
+    listToken: abcde
+```
+
+Then put a form on a page. Mind the slash at the end where nothing is between the tags; what is, comes before the fields:
+
+```go-html-template
+{{< getresponse/form />}}
+
+{{< getresponse/form firstName=true submit="I'm in!" thankYouURL="/thank-you" >}}
+Get our **newsletter** every week.
+{{< /getresponse/form >}}
+```
+
+After subscribing, visitors go to the page at `/please-confirm-your-email`, so the site should have one, or to the one `thankYouURL` gives.
+
+With `id`, the shortcode places a form designed in GetResponse instead. For that one, the site has to load GetResponse's script itself.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
