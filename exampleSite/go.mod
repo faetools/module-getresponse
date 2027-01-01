@@ -1,6 +1,6 @@
 module github.com/faetools/module-getresponse/exampleSite
 
-go 1.22.0
+go 1.27
 
 replace github.com/faetools/module-getresponse => ../
 
